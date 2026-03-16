@@ -58,12 +58,14 @@ public class ImpiegatoController {
 	public String edit(@PathVariable(required = true) Long idImpiegato, Model model,
 			RedirectAttributes redirectAttrs) {
 		Impiegato impiegato = impiegatoService.caricaSingoloElemento(idImpiegato);
+
 		if (impiegato == null) {
 			redirectAttrs.addFlashAttribute("errorMessage", "Elemento non trovato");
 			return "redirect:/impiegato";
 		}
+
 		model.addAttribute("update_impiegato_attr", impiegato);
-		return "impiegato/edit";
+		return "impiegato/update";
 	}
 
 	@PostMapping("/save")
@@ -82,8 +84,12 @@ public class ImpiegatoController {
 	@PostMapping("/update")
 	public String update(@Valid @ModelAttribute("update_impiegato_attr") Impiegato impiegato, BindingResult result,
 			RedirectAttributes redirectAttrs) {
-		if (result.hasErrors()) {
-			return "impiegato/edit";
+		if (result.hasErrors())
+			return "impiegato/update";
+
+		if (impiegato.getId() == null || impiegatoService.caricaSingoloElemento(impiegato.getId()) == null) {
+			redirectAttrs.addFlashAttribute("errorMessage", "Elemento non trovato");
+			return "redirect:/impiegato";
 		}
 
 		impiegatoService.aggiorna(impiegato);
@@ -96,6 +102,20 @@ public class ImpiegatoController {
 	public String show(@PathVariable(required = true) Long idImpiegato, Model model) {
 		model.addAttribute("show_impiegato_attr", impiegatoService.caricaSingoloElemento(idImpiegato));
 		return "impiegato/show";
+	}
+
+	@GetMapping("/delete/{idImpiegato}")
+	public String delete(@PathVariable(required = true) Long idImpiegato, RedirectAttributes redirectAttrs) {
+		Impiegato impiegato = impiegatoService.caricaSingoloElemento(idImpiegato);
+
+		if (impiegato == null) {
+			redirectAttrs.addFlashAttribute("errorMessage", "Elemento non trovato");
+			return "redirect:/impiegato";
+		}
+
+		impiegatoService.rimuovi(idImpiegato);
+		redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");
+		return "redirect:/impiegato";
 	}
 
 }

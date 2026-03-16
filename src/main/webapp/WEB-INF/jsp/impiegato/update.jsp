@@ -25,7 +25,7 @@
 			<main class="flex-shrink-0">
 			  <div class="container">
 			  
-			  		<spring:hasBindErrors  name="update_impiegato_attr">
+			  		<spring:hasBindErrors name="update_impiegato_attr">
 						<div class="alert alert-danger " role="alert">
 							Attenzione!! Sono presenti errori di validazione
 						</div>
@@ -52,7 +52,7 @@
 											<spring:bind path="nome">
 												<input type="text" name="nome" id="nome" class="form-control ${status.error ? 'is-invalid' : ''}" placeholder="Inserire il nome" value="${update_impiegato_attr.nome }" required>
 											</spring:bind>
-											<form:errors  path="nome" cssClass="error_field" />
+											<form:errors path="nome" cssClass="error_field" />
 										</div>
 										
 										<div class="col-md-6">
@@ -60,7 +60,7 @@
 											<spring:bind path="cognome">
 												<input type="text" name="cognome" id="cognome" class="form-control ${status.error ? 'is-invalid' : ''}" placeholder="Inserire il cognome" value="${update_impiegato_attr.cognome }" required>
 											</spring:bind>
-											<form:errors  path="cognome" cssClass="error_field" />
+											<form:errors path="cognome" cssClass="error_field" />
 										</div>
 									
 										<div class="col-md-6">
@@ -68,7 +68,7 @@
 											<spring:bind path="matricola">
 												<input type="text" name="matricola" id="matricola" class="form-control ${status.error ? 'is-invalid' : ''}" placeholder="Inserire la matricola" value="${update_impiegato_attr.matricola }" required>
 											</spring:bind>
-											<form:errors  path="matricola" cssClass="error_field" />
+											<form:errors path="matricola" cssClass="error_field" />
 										</div>
 										
 										<fmt:parseDate value="${update_impiegato_attr.dataDiNascita}" pattern="yyyy-MM-dd" var="localDateToBeParsed" type="date"/>
@@ -77,10 +77,9 @@
 											<label for="dataDiNascita" class="form-label">Data di Nascita <span class="text-danger">*</span></label>
 		                        			<spring:bind path="dataDiNascita">
 			                        		<input class="form-control ${status.error ? 'is-invalid' : ''}" id="dataDiNascita" type="date" placeholder="dd/MM/yy"
-			                            		title="formato : gg/mm/aaaa"  name="dataDiNascita" required 
-			                            		value="${parsedDate}" >
+			                            		title="formato : gg/mm/aaaa" name="dataDiNascita" required value="${parsedDate}" >
 				                            </spring:bind>
-			                            	<form:errors  path="dataDiNascita" cssClass="error_field" />
+			                            	<form:errors path="dataDiNascita" cssClass="error_field" />
 										</div>
 										
 										<div class="col-md-3">
@@ -93,7 +92,7 @@
 											      	<option value="DIMESSO" ${update_impiegato_attr.stato == 'DIMESSO'?'selected':''}>DIMESSO</option>
 										    	</select>
 										    </spring:bind>
-										    <form:errors  path="stato" cssClass="error_field" />
+										    <form:errors path="stato" cssClass="error_field" />
 										</div>
 										
 										<div class="col-12">

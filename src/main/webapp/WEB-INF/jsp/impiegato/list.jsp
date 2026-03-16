@@ -19,14 +19,14 @@
 	
 		<!-- Begin page content -->
 		<main class="flex-shrink-0">
-		  <div class="container">
+			<div class="container">
 		  
-		  		<div class="alert alert-success alert-dismissible fade show  ${successMessage==null?'d-none':'' }" role="alert">
+		  		<div class="alert alert-success alert-dismissible fade show  ${successMessage==null ? 'd-none':'' }" role="alert">
 				  ${successMessage}
 				  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>
 				</div>
-				<div class="alert alert-danger alert-dismissible fade show d-none" role="alert">
-				  Esempio di operazione fallita!
+				<div class="alert alert-danger alert-dismissible fade show ${errorMessage==null?'d-none':'' }" role="alert">
+				  ${errorMessage}
 				  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>
 				</div>
 				<div class="alert alert-info alert-dismissible fade show d-none" role="alert">
@@ -69,33 +69,73 @@
 											<td>
 												<a class="btn  btn-sm btn-outline-secondary" href="${pageContext.request.contextPath}/impiegato/show/${impiegatoItem.id }">Visualizza</a>
 												<a class="btn  btn-sm btn-outline-primary ml-2 mr-2" href="${pageContext.request.contextPath}/impiegato/edit/${impiegatoItem.id }">Edit</a>
-												<a class="btn btn-outline-danger btn-sm" href="laservletperrimuovere">Delete</a>
+												<button class="btn btn-outline-danger btn-sm" type="button"
+													data-bs-toggle="modal" data-bs-target="#deleteModal"
+													data-delete-url="${pageContext.request.contextPath}/impiegato/delete/${impiegatoItem.id }"
+													data-delete-label="${impiegatoItem.nome } ${impiegatoItem.cognome }">
+													Delete
+												</button>
 											</td>
 										</tr>
 									</c:forEach>
 				                </tbody>
 				            </table>
 				        </div>
-				        
+
 				        <div class="col-12">
 							<a href="${pageContext.request.contextPath}/impiegato/search" class='btn btn-outline-secondary' style='width:80px'>
-					            <i class='fa fa-chevron-left'></i> Back 
+					            <i class='fa fa-chevron-left'></i> Back
 					        </a>
 						</div>
-				   
-					<!-- end card-body -->			   
+
+					<!-- end card-body -->
 			    </div>
-			<!-- end card -->
-			</div>	
-		 
-		   
-		 <!-- end container -->  
+				<!-- end card -->
+			</div>
+
+
+		 <!-- end container -->
 		  </div>
-		  
+
 		</main>
-		
+
+		<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="deleteModalLabel">Conferma cancellazione</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						Vuoi davvero cancellare <strong id="deleteModalItemLabel">questo impiegato</strong>?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+						<a class="btn btn-danger" id="confirmDeleteButton" href="#">Conferma</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<!-- Footer -->
 		<jsp:include page="../footer.jsp" />
-		
+		<script>
+			document.addEventListener('DOMContentLoaded', function() {
+				const deleteModal = document.getElementById('deleteModal');
+				if (!deleteModal) {
+					return;
+				}
+
+				deleteModal.addEventListener('show.bs.modal', function(event) {
+					const triggerButton = event.relatedTarget;
+					const deleteUrl = triggerButton.getAttribute('data-delete-url');
+					const deleteLabel = triggerButton.getAttribute('data-delete-label');
+
+					document.getElementById('confirmDeleteButton').setAttribute('href', deleteUrl);
+					document.getElementById('deleteModalItemLabel').textContent = deleteLabel;
+				});
+			});
+		</script>
+
 	</body>
 </html>
